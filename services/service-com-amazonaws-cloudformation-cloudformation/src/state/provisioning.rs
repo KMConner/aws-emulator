@@ -469,6 +469,7 @@ pub(super) mod iot_thing;
 pub(super) mod iot_topic_rule;
 mod lambda_alias;
 mod lambda_event_invoke_config;
+mod lambda_identifiers;
 /// `AWS::Lambda::EventSourceMapping`: the mapping a stack declares, created in AWS Lambda
 /// itself. Visible to the rest of this service's state because the type's NAME and the
 /// properties a mapping cannot take a new value for live here, beside the arm that

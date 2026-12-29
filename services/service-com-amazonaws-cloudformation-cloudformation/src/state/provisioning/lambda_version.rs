@@ -246,7 +246,7 @@ pub(super) async fn update(
 /// be made on — a publish that never answered — and is refused rather than sent to a call that
 /// cannot be addressed.
 fn addressed(resource: &StoredResource) -> Result<(String, String), Refusal> {
-    ::service_com_amazonaws_lambda_awsgirapiservice::state::parse_function_reference(
+    super::lambda_identifiers::parse_function_reference(
         &resource.physical_resource_id,
     )
     .and_then(|reference| {
@@ -368,7 +368,7 @@ async fn delete_version(
 ) -> Result<(), Refusal> {
     // An id that is no published version's ARN names nothing this delete could remove — a
     // publish that never answered, say — so there is nothing to ask Lambda for.
-    let names_a_version = ::service_com_amazonaws_lambda_awsgirapiservice::state::parse_function_reference(
+    let names_a_version = super::lambda_identifiers::parse_function_reference(
         qualified,
     )
     .is_some_and(|reference| reference.qualifier.is_some());

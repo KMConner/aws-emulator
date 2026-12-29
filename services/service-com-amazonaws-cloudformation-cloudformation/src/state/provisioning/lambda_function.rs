@@ -999,7 +999,7 @@ async fn refuse_unpassable_role(
         ctx,
         region,
         role,
-        ::service_com_amazonaws_lambda_awsgirapiservice::state::EXECUTION_ROLE_PRINCIPAL,
+        super::lambda_identifiers::EXECUTION_ROLE_PRINCIPAL,
     )
     .await
     {
@@ -1009,7 +1009,7 @@ async fn refuse_unpassable_role(
                 LAMBDA_SIGNING_NAME,
                 INVALID_PARAMETER_VALUE_STATUS,
                 INVALID_PARAMETER_VALUE,
-                ::service_com_amazonaws_lambda_awsgirapiservice::state::ROLE_NOT_ASSUMABLE_MESSAGE,
+                super::lambda_identifiers::ROLE_NOT_ASSUMABLE_MESSAGE,
             ),
         });
     }
