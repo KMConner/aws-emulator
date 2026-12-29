@@ -1,0 +1,5 @@
+[target.x86_64-pc-windows-msvc]
+# link.exe cannot open the .rlib paths here that exceed 260 characters.
+linker = "rust-lld"
+# The PDB of the whole emulator exceeds the 4 GiB the linker can write.
+rustflags = ["-Clink-arg=/DEBUG:NONE"]

@@ -120,11 +120,6 @@ service-com-amazonaws-organizations-awsorganizationsv20161128 = { workspace = tr
 # an extension's schema handler package arrives as, so the schema `RegisterType` registers is
 # the one the package carries (`ops::register_type`).
 zip = { version = "9", default-features = false, features = ["deflate"] }
-# The service principal an `AWS::Lambda::Function`'s execution role has to admit, and the
-# sentence AWS Lambda refuses a create naming a role it cannot assume with: the stack
-# resolves that role against this account's IAM before it hands it over, and the refusal is
-# worded once, by the service that owns it.
-service-com-amazonaws-lambda-awsgirapiservice = { workspace = true }
 
 [build-dependencies]
 emulator-core-build-support = { workspace = true }

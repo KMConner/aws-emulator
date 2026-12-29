@@ -162,11 +162,7 @@ pub(super) async fn delete(
     // disagree about which version one names. An id that is no published version's ARN
     // names nothing this delete could remove — a create that never answered, or a layer
     // Lambda itself provides, which belongs to no account.
-    let Some(::service_com_amazonaws_lambda_awsgirapiservice::state::LayerVersionReference::Published {
-        name,
-        version,
-        ..
-    }) = ::service_com_amazonaws_lambda_awsgirapiservice::state::parse_layer_version_arn(
+    let Some((name, version)) = super::lambda_identifiers::parse_published_layer_version_arn(
         &resource.physical_resource_id,
     ) else {
         return Ok(());

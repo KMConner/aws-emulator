@@ -333,7 +333,7 @@ fn addressed(
     declared_properties: &Value,
 ) -> Result<(String, String), Refusal> {
     if let Some(reference) =
-        ::service_com_amazonaws_lambda_awsgirapiservice::state::parse_function_reference(
+        super::lambda_identifiers::parse_function_reference(
             &resource.physical_resource_id,
         )
         .filter(|reference| reference.was_arn)
@@ -376,7 +376,7 @@ fn declared_function(resource: &StoredResource) -> Result<String, Refusal> {
 /// NAME of the resource, which the naming rules took from the declared `Name` where there
 /// was one and generated otherwise.
 fn computed_alias_name(resource: &StoredResource) -> String {
-    ::service_com_amazonaws_lambda_awsgirapiservice::state::parse_function_reference(
+    super::lambda_identifiers::parse_function_reference(
         &resource.physical_resource_id,
     )
     .and_then(|reference| reference.qualifier)
