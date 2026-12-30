@@ -3,3 +3,10 @@
 linker = "rust-lld"
 # The PDB of the whole emulator exceeds the 4 GiB the linker can write.
 rustflags = ["-Clink-arg=/DEBUG:NONE"]
+
+[target.aarch64-apple-darwin]
+# The debug executable is too large to launch: dyld cannot map its shared cache,
+# which arm64 places at 0x180000000, over the executable. Keep only `_main`
+# exported and drop local symbols and the debug map, which are most of its
+# __LINKEDIT. The wildcard matches nothing in a proc-macro without an error.
+rustflags = ["-Clink-arg=-Wl,-exported_symbol,_mai[n],-x,-S"]
