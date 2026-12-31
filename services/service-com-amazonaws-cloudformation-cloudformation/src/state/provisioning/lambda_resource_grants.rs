@@ -358,20 +358,12 @@ impl LayerVersion {
     /// a layer AWS Lambda itself provides belongs to no account, so no policy of one is a
     /// stack's to write.
     fn of_arn(arn: &str) -> Option<Self> {
-        match ::service_com_amazonaws_lambda_awsgirapiservice::state::parse_layer_version_arn(arn) {
-            Some(
-                ::service_com_amazonaws_lambda_awsgirapiservice::state::LayerVersionReference::Published {
-                    name,
-                    version,
-                    ..
-                },
-            ) => Some(Self {
-                arn: arn.to_string(),
-                name,
-                version,
-            }),
-            _ => None,
-        }
+        let (name, version) = super::lambda_identifiers::parse_published_layer_version_arn(arn)?;
+        Some(Self {
+            arn: arn.to_string(),
+            name,
+            version,
+        })
     }
 
     /// The version and the statement id a resource's own identifier names, or `None` for an id
